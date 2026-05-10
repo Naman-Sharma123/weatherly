@@ -1,0 +1,6 @@
+/* Weather icon refinements for OpenWeather-style icon assets. */
+.weather-icon,
+.forecast-day img {
+  image-rendering: auto;
+}
+

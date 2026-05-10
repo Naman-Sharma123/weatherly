@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Weather Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/weather-icons.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <main class="app-shell">
+    <section class="toolbar" aria-label="Weather search controls">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">&#9728;</span>
+        <div>
+          <h1>Weather</h1>
+          <p>Simple local conditions and the week ahead.</p>
+        </div>
+      </div>
+
+      <div class="controls">
+        <form class="search" id="searchForm" autocomplete="off">
+          <label class="sr-only" for="searchInput">Search city, country or capital</label>
+          <input id="searchInput" list="citySuggestions" type="search" placeholder="Search city, country or capital" aria-label="Search city, country or capital">
+          <datalist id="citySuggestions"></datalist>
+          <button type="submit" aria-label="Search">Search</button>
+        </form>
+
+        <button class="location-button" id="locationButton" type="button">Use my location</button>
+        <div class="unit-toggle" role="group" aria-label="Temperature unit">
+          <button id="celsiusButton" class="active" type="button">&deg;C</button>
+          <button id="fahrenheitButton" type="button">&deg;F</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="status" id="status" aria-live="polite"></section>
+
+    <section class="dashboard">
+      <article class="current-card" id="currentWeather">
+        <div class="empty-state">
+          <span aria-hidden="true">&#9925;</span>
+          <p>Search for a city to see live weather.</p>
+        </div>
+      </article>
+
+      <aside class="side-panel">
+        <section class="favorites">
+          <div class="panel-heading">
+            <h2>Favorites</h2>
+            <button id="favoriteButton" type="button" disabled>Save city</button>
+          </div>
+          <div class="favorite-list" id="favoriteList"></div>
+        </section>
+
+        <section class="map-panel" id="weatherMap">
+          <div class="panel-heading">
+            <h2>Location map</h2>
+            <button id="openMapLink" type="button" disabled>Open full map</button>
+          </div>
+          <div class="map-frame">
+            <iframe id="mapFrame" title="Location map" loading="lazy" src=""></iframe>
+          </div>
+        </section>
+
+        <section class="alerts-panel">
+          <div class="panel-heading">
+            <h2>Alerts & warnings</h2>
+          </div>
+          <div class="alert-list" id="alertPanel">
+            <p class="muted">Search a city to check local warnings.</p>
+          </div>
+        </section>
+
+        <section class="share-panel">
+          <button id="shareButton" type="button" disabled>Share weather</button>
+          <p class="muted">Send the current conditions and short forecast.</p>
+        </section>
+      </aside>
+    </section>
+
+    <section class="forecast-section">
+      <div class="section-heading">
+        <h2>5-Day Forecast</h2>
+        <p id="updatedAt"></p>
+      </div>
+      <div class="forecast-grid" id="forecast"></div>
+    </section>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/weatherService.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
